@@ -108,9 +108,14 @@ kc_agent_persona_pack/
 ├── journal/                       # narrative timeline (EXAMPLE_ is a template)
 ├── docs/save_protocol.md          # read only at wrap-up: save protocol + patch routing + journal discipline
 ├── docs/HOW_IT_WORKS.md           # design rationale
+├── docs/spec/                     # candidate continuity spec, drills and compatibility report (optional)
 ├── .gitignore                     # privacy default: keeps your real persona files out of git
 └── LICENSE                        # MIT
 ```
+
+## Candidate: a shared continuity spec
+
+[`docs/spec/`](docs/spec/README.md) holds a **candidate** spec that is not yet part of an official release. Everything above stays the same. The spec adds optional pieces so a change can be explained (when it started, on what evidence, whether it was revoked, who actually wrote a line) and so any agent framework can run the same synthetic drills and fill in the same compatibility report. No installer, database or service is involved. Start with the [English spec](docs/spec/SPEC_en.md), or paste the [starter prompt](docs/spec/README.md#starter-prompt-english) into your own agent.
 
 ## Security & Privacy
 

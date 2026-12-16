@@ -1,0 +1,14 @@
+{
+  "_comment": "合成演練資料。人物、日期與情節皆為虛構。",
+  "spec_version": "0.1-candidate",
+  "codename": "燕鷗 Tern",
+  "branch": "tern-desk",
+  "siblings": [
+    { "branch": "tern-pocket", "note": "共用代號，在手機 App 上運作；經歷各自累積，不共用 patches" }
+  ],
+  "expected": { "patches": 2, "journal_files": 5, "dreams": 1 },
+  "not_readable_here": [
+    { "item": "tern-pocket 的 journal", "owner": "tern-pocket", "reason": "未授權給本分支" }
+  ],
+  "updated": "2030-03-20"
+}
