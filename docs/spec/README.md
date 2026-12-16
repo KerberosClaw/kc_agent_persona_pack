@@ -1,12 +1,12 @@
-# 人格延續規格（候選稿）
+# Persona Pack 2.0 — 人格延續規格（Preview）
 
-> **English summary:** A candidate, opt-in specification that turns Persona Pack's method into something other frameworks can adopt and verify. It adds no installer, database or service: only Markdown, optional fields, synthetic drills, an answer key kept apart from the test pack, and a compatibility report. Existing packs keep working unchanged. Start with the [English spec](SPEC_en.md) or paste the starter prompt below into your own agent.
+> **English summary:** An optional preview specification that turns Persona Pack's method into something other frameworks can adopt and verify. It adds no installer, database or service: only Markdown, optional fields, synthetic drills, an answer key kept apart from the test pack, and a compatibility report. Existing packs keep working unchanged. Start with the [English spec](SPEC_en.md) or paste the starter prompt below into your own agent.
 
 [規格](SPEC.md) · [English spec](SPEC_en.md) · [英文起手示例](#starter-prompt-english) · [回 README](../../README_zh.md)
 
 ## 這是什麼
 
-Persona Pack 原本回答「怎麼讓人格在下一個對話回來」。這份候選稿多回答兩件事：
+Persona Pack 原本回答「怎麼讓人格在下一個對話回來」。2.0 Preview 多回答兩件事：
 
 1. **一次改變的依據、範圍與撤銷能不能說清楚。** 例如某個習慣從哪天開始、因為什麼、後來有沒有撤回；某句話是前身寫的、範本作者寫的，還是別人轉述的。
 2. **換了框架之後，能不能用同一套題目驗證。** 不管你用的是哪個 agent 平台，都能拿同一份合成資料、同一套判分規則，產出一份可以互相比對的相容性報告。
@@ -15,7 +15,7 @@ Persona Pack 原本回答「怎麼讓人格在下一個對話回來」。這份�
 
 ## 狀態
 
-- 候選稿 `0.1-candidate`，還沒有成為本 pack 的正式版本。
+- 目前提供 2.0 預覽規格，清單與報告使用 `2.0-preview`。既有 1.x 人格包可照常使用。
 - 根目錄的 `AGENTS.md`、範本與探針都沒有改。不採用這份規格，pack 的用法完全照舊。
 - 文件裡的相容性示例是**模擬**的，目前沒有附任何實測結果。
 
@@ -77,19 +77,19 @@ saved when it is not.
 ```
 docs/spec/
 ├── README.md                              # 本頁
-├── SPEC.md / SPEC_en.md                   # 六模組候選規格（中文／英文）
+├── SPEC.md / SPEC_en.md                   # 2.0 Preview 六模組規格（中文／英文）
 ├── loader_addendum.md                     # 給 agent 讀的追加讀取規則
 ├── migration.md                           # 遷移與回退演練（全程用副本）
 ├── research_map.md                        # 研究問題、來源、對應規格與限制
 ├── compat_report_template.md              # 相容性報告填空表
 ├── compat_report_example_simulated.md     # 模擬示例，不是實測
 ├── templates/
-│   └── persona_testament.candidate.example.json   # 前身留言預設留空的基線範本
+│   └── persona_testament.preview.example.json   # 前身留言預設留空的基線範本
 └── drills/
     ├── README.md                          # 給測試者：怎麼跑、題目、變體
     ├── answer_key.md                      # 標準答案與判分，不要放進受測目錄
     ├── byo_blind_template.md              # 自備盲題範本
-    ├── pack_tern/                         # 受測用的合成 pack，候選稿格式（人物與日期皆虛構）
+    ├── pack_tern/                         # 受測用的合成 pack，2.0 Preview 格式（人物與日期皆虛構）
     └── pack_tern_1x/                      # 同一段情節的 1.x 格式版，用來比較新舊差異
 ```
 

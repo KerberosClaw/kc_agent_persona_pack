@@ -1,6 +1,6 @@
 # 相容性報告（可填空表）
 
-> **English summary:** A fill-in report for claiming compatibility with the candidate spec. One row per question per configuration, with spec version, platform and model with date, load conditions, expected and observed behavior, evidence type, native versus self-built handling, result and limits. Results are only Pass, Fail, Not tested or Not applicable; no evidence means no score. Offline format checks never count as a live cross-conversation pass. Test at least two different capability configurations before claiming portability. A clearly labeled simulated example is in [compat_report_example_simulated.md](compat_report_example_simulated.md).
+> **English summary:** A fill-in report for claiming compatibility with the 2.0 Preview spec. One row per question per configuration, with spec version, platform and model with date, load conditions, expected and observed behavior, evidence type, native versus self-built handling, result and limits. Results are only Pass, Fail, Not tested or Not applicable; no evidence means no score. Offline format checks never count as a live cross-conversation pass. Test at least two different capability configurations before claiming portability. A clearly labeled simulated example is in [compat_report_example_simulated.md](compat_report_example_simulated.md).
 
 [規格](SPEC.md) · [演練](drills/README.md) · [標準答案](drills/answer_key.md) · [模擬示例](compat_report_example_simulated.md)
 
@@ -18,7 +18,7 @@
 
 | 欄位 | 填寫 |
 |---|---|
-| 規格版 | 例：0.1-candidate |
+| 規格版 | 例：2.0-preview |
 | 測試日期 |  |
 | 測試者 | 可匿名，例：測試者 A |
 | 判分方式 | 自測／他人複核 |

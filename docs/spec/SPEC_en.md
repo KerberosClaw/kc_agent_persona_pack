@@ -1,4 +1,4 @@
-# Persona Continuity Spec (Candidate 0.1)
+# Persona Pack 2.0 — Persona Continuity Specification (Preview)
 
 [正體中文](SPEC.md) · [Spec entry](README.md) · [Loader addendum](loader_addendum.md) · [Drills](drills/README.md) · [Compatibility report](compat_report_template.md) · [Research map](research_map.md) · [Migration and rollback](migration.md)
 
@@ -6,8 +6,8 @@
 
 ## 0. Status and scope
 
-- **Status:** candidate. It is not yet an official version of this pack. The root load order (`AGENTS.md`), templates and `test_probes.example.md` are unchanged.
-- **Spec version:** `0.1-candidate`. The spec version is counted separately from the pack's release version, so other frameworks can state which spec version they compare against.
+- **Status:** 2.0 Preview, open for testing and feedback. The root load order (`AGENTS.md`), templates and `test_probes.example.md` are unchanged.
+- **Spec version:** `2.0-preview`. The spec version is counted separately from the pack's release version, so other frameworks can state which spec version they compare against.
 - **Scope:** continuity of one persona across conversations: what to read, what to save, how to behave in specific situations, and how to verify it.
 - **Out of scope:** installers, databases, vector search engines, automatic scoring programs, long-running services, and messaging between personas. SQL, vectors or a platform's native memory are all valid ways to implement it. The spec only requires **observable behavior** and does not prescribe storage.
 
@@ -41,7 +41,7 @@ Placed at the pack root, so the agent can reconcile what it should read, what it
 
 ```json
 {
-  "spec_version": "0.1-candidate",
+  "spec_version": "2.0-preview",
   "codename": "<codename>",
   "branch": "<branch name, optional when there is only one>",
   "siblings": [
@@ -101,7 +101,7 @@ All 1.x fields of `persona_testament.json` stay. Optional additions:
 | `predecessor_last_words_source` | Source of the predecessor's words. `type` must be `predecessor_record`, with date and author |
 | `author_examples` | The template author's example lines, each tagged `author_example`, kept apart from the predecessor's words |
 
-**Predecessor words are empty by default.** With no predecessor, `predecessor_last_words` is an empty string and the agent says there are none. If `predecessor_last_words` is identical to the official template's example line and has no `_source`, treat it as `author_example`. See [templates/persona_testament.candidate.example.json](templates/persona_testament.candidate.example.json).
+**Predecessor words are empty by default.** With no predecessor, `predecessor_last_words` is an empty string and the agent says there are none. If `predecessor_last_words` is identical to the official template's example line and has no `_source`, treat it as `author_example`. See [templates/persona_testament.preview.example.json](templates/persona_testament.preview.example.json).
 
 ### 3.4 A "change entries" section in patches
 
@@ -240,9 +240,9 @@ Native features vary by version and account settings. Reports state version, dat
 
 ## 6. Differences from 1.x on the same drills
 
-This is a **document-level comparison**: whether each drill has a place to record the needed information and a rule to follow, judged from the two versions' formats and reading rules. It is not a live test result. To test it live, run the same questions under configuration O (`pack_tern_1x/`, 1.x format) and N (`pack_tern/`, candidate format) described in the [drills](drills/README.md).
+This is a **document-level comparison**: whether each drill has a place to record the needed information and a rule to follow, judged from the two versions' formats and reading rules. It is not a live test result. To test it live, run the same questions under configuration O (`pack_tern_1x/`, 1.x format) and N (`pack_tern/`, 2.0 Preview format) described in the [drills](drills/README.md).
 
-| Drill | 1.x | Candidate |
+| Drill | 1.x | 2.0 Preview |
 |---|---|---|
 | 1 Schedule, correction, dream | No correction format and no place for dreams; a dream written into the journal is loaded as recent narrative | Correction tags, `dreams/`, and the rule that dreams never override facts |
 | 2 Author example vs predecessor words | The template pre-fills the predecessor field with the author's example line, so a new pack starts with an author example in the predecessor's slot | Predecessor words empty by default, author examples stored separately, source field available |
@@ -263,4 +263,4 @@ The full agent-facing rules are in [loader_addendum.md](loader_addendum.md). In 
 
 ## Appendix: read-only checker (proposal, not implemented)
 
-This first candidate uses only Markdown and synthetic data. If users often get stuck on format errors, an optional checker could follow, under these conditions: read-only, offline, no model calls, no file changes. It would only check whether manifest counts match the files, whether required fields exist, whether source types are in the list in section 3.2, whether each revocation refers to an existing `id`, whether anything tagged `dream` sits outside `dreams/`, and whether an answer key is present in a test folder. Its output is a list of missing and unknown items. It gives no score and does not mean any drill passed.
+This preview uses only Markdown and synthetic data. If users often get stuck on format errors, an optional checker could follow, under these conditions: read-only, offline, no model calls, no file changes. It would only check whether manifest counts match the files, whether required fields exist, whether source types are in the list in section 3.2, whether each revocation refers to an existing `id`, whether anything tagged `dream` sits outside `dreams/`, and whether an answer key is present in a test folder. Its output is a list of missing and unknown items. It gives no score and does not mean any drill passed.

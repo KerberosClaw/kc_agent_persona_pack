@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+**[Persona Pack 2.0 — 人格延續規格（Preview）](docs/spec/README.md)** · [五組演練](docs/spec/drills/README.md) · [遷移指南](docs/spec/migration.md)
+
 **先看這篇**：[人格如何自然浮現、跨 session 延續，以及與 Hermes Agent 的差異](docs/PERSONA_DRIFT_AND_HERMES.md)。附三項研究的中文重點與 Mermaid 圖。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -103,14 +105,16 @@ kc_agent_persona_pack/
 ├── journal/                       # 敘事時間線（EXAMPLE_ 為範本）
 ├── docs/save_protocol.md          # 收尾才讀：存檔協議 + patch 分流 + journal 紀律
 ├── docs/HOW_IT_WORKS.md           # 設計理念
-├── docs/spec/                     # 人格延續規格候選稿、演練與相容性報告（選用）
+├── docs/spec/                     # 2.0 Preview 規格、演練與相容性報告（選用）
 ├── .gitignore                     # 隱私預設：把你填入的正式 persona 檔擋在 git 外
 └── LICENSE                        # MIT
 ```
 
-## 候選稿：跨框架的人格延續規格
+## Persona Pack 2.0 — 人格延續規格（Preview）
 
-[`docs/spec/`](docs/spec/README.md) 放的是一份**候選**規格，還沒有成為正式版本。上面的用法完全不變。這份規格多加了幾個選用的部分，讓一次改變說得清楚（從哪天開始、憑什麼、有沒有撤回、某句話到底是誰寫的），也讓不同的 agent 框架能跑同一套合成演練、填同一份相容性報告。不需要安裝器、資料庫或任何服務。從 [規格](docs/spec/SPEC.md) 開始讀，或把[起手示例](docs/spec/README.md#起手示例)貼給你的 agent。
+想知道你的 Agent 能不能分辨範本裡的示範句和前一個自己留下的話？[2.0 Preview](docs/spec/README.md) 提供五組合成演練，讓你用同一套題目比較不同框架如何處理來源、更正、撤回與夢境。
+
+現有 1.x 人格包可照常使用。你可以先把[起手示例](docs/spec/README.md#起手示例)貼給 Agent，盤點它能做到什麼，再依[規格](docs/spec/SPEC.md)選用需要的欄位。
 
 ## 資安與隱私
 

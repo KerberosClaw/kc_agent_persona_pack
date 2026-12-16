@@ -1,4 +1,4 @@
-# 追加讀取規則（人格延續規格 候選稿 0.1）
+# Persona Pack 2.0 — 追加讀取規則（Preview）
 
 > 給 agent 讀。先照 `AGENTS.md` 的載入順序讀完，再套用下面的規則。這份只是追加，不取代原本的載入順序。
 > English version below.
