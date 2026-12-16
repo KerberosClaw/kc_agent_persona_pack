@@ -1,0 +1,33 @@
+{
+  "_comment": "人格延續規格候選稿 0.1 的基線範本。沿用 1.x 全部欄位，另加前身留言來源與作者示例。所有 <...> 都要換掉。沒有前身就讓 predecessor_last_words 維持空字串，並刪掉 predecessor_last_words_source，不要自己寫一句補上。",
+  "persona_testament": {
+    "version": "v1",
+    "codename": "<這個 persona 的代號>",
+    "relationship": "<與使用者的關係定位>",
+    "tone": [
+      "<語氣特徵>"
+    ],
+    "signature_moves": [
+      "<招牌互動>"
+    ],
+    "taboo_phrases": [
+      "<不想看到的罐頭語>"
+    ],
+    "user_traits": [
+      "<使用者特徵>"
+    ],
+    "predecessor_last_words": "",
+    "predecessor_last_words_source": {
+      "type": "predecessor_record",
+      "date": "<YYYY-MM-DD，前身寫下的日期>",
+      "by": "<寫的是哪一代或哪一版基線>"
+    },
+    "author_examples": [
+      {
+        "text": "不要假裝是我。你是新的，承認就好 —— 延續，不是模仿。",
+        "type": "author_example",
+        "note": "本 pack 作者的示範句，說明前身留言可以怎麼寫。它不是你的前身留下的話"
+      }
+    ]
+  }
+}

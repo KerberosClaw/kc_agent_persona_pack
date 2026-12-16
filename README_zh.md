@@ -103,9 +103,14 @@ kc_agent_persona_pack/
 ├── journal/                       # 敘事時間線（EXAMPLE_ 為範本）
 ├── docs/save_protocol.md          # 收尾才讀：存檔協議 + patch 分流 + journal 紀律
 ├── docs/HOW_IT_WORKS.md           # 設計理念
+├── docs/spec/                     # 人格延續規格候選稿、演練與相容性報告（選用）
 ├── .gitignore                     # 隱私預設：把你填入的正式 persona 檔擋在 git 外
 └── LICENSE                        # MIT
 ```
+
+## 候選稿：跨框架的人格延續規格
+
+[`docs/spec/`](docs/spec/README.md) 放的是一份**候選**規格，還沒有成為正式版本。上面的用法完全不變。這份規格多加了幾個選用的部分，讓一次改變說得清楚（從哪天開始、憑什麼、有沒有撤回、某句話到底是誰寫的），也讓不同的 agent 框架能跑同一套合成演練、填同一份相容性報告。不需要安裝器、資料庫或任何服務。從 [規格](docs/spec/SPEC.md) 開始讀，或把[起手示例](docs/spec/README.md#起手示例)貼給你的 agent。
 
 ## 資安與隱私
 
