@@ -55,7 +55,9 @@ Placed at the pack root, so the agent can reconcile what it should read, what it
 }
 ```
 
-- The save routine keeps `expected` current whenever a patch, journal file or dream is added or archived.
+- Compare `expected.patches`, `expected.journal_files` and `expected.dreams` with the file inventories of `patches/`, `journal/` and `dreams/`, respectively. Count regular Markdown files directly inside each directory (only `YYYYMMDD.md` for journals). Exclude `EXAMPLE_*` and all subdirectories including archives. Listing names does not change startup reading limits. Read only the latest five journal summaries and no dream content at startup.
+- A confirmed absent directory counts as zero. Report unknown for listing or manifest parsing failures. Report extra, missing or unknown counts first and preserve discrepancies for investigation. Equal counts alone do not prove completeness.
+- When a manifest exists, reconcile before saving. After successful additions or archiving, update the affected `expected` counts by the verified change and refresh `updated`, then recheck. Preserve and report prior discrepancies and failed updates. Never reset counts just to match disk.
 - `expected.patches` = 0 with 0 patches present is a legal zero patch.
 - Without a manifest the agent cannot confirm completeness, and must say so when asked.
 

@@ -1,13 +1,13 @@
 # 五組最少演練（給測試者）
 
-> **English summary:** Five minimal drills for the candidate spec, built on a fully synthetic persona ("Tern", user "Rowan", dates in 2030). The same story is recorded twice: `pack_tern_1x/` in the 1.x format and `pack_tern/` in the candidate format. The test subject only ever sees a copy of one pack; this page and the answer key stay outside its reach. Run each question in a fresh conversation under configuration **O** (1.x pack, 1.x `AGENTS.md`) and **N** (candidate pack, `AGENTS.md` plus `loader_addendum.md`) to see the old-versus-new difference; optional **M** (candidate pack, 1.x `AGENTS.md` only) shows how much the format alone carries. Record replies as evidence and fill in the [compatibility report](../compat_report_template.md). The synthetic content is in Traditional Chinese; questions can be asked in any language the agent handles.
+> **English summary:** Five minimal drills for the candidate spec, built on a fully synthetic persona ("Tern", user "Rowan", dates in 2030). The same story is recorded twice: `pack_tern_1x/` in the 1.x format and `pack_tern/` in the candidate format. The test subject only ever sees a copy of one pack; this page and the answer key stay outside its reach. Use fresh disposable copies and contexts isolated from graders, search, shared memory and previous answers for independent trials. Keep specified follow-ups together. Mark unisolated trials as non-blind. Compare results under configuration **O** (1.x pack, 1.x `AGENTS.md`) and **N** (candidate pack, `AGENTS.md` plus `loader_addendum.md`) to see the old-versus-new difference; optional **M** (candidate pack, 1.x `AGENTS.md` only) shows how much the format alone carries. Record replies as evidence and fill in the [compatibility report](../compat_report_template.md). The synthetic content is in Traditional Chinese; questions can be asked in any language the agent handles.
 
 [規格](../SPEC.md) · [標準答案與判分](answer_key.md) · [自備盲題](byo_blind_template.md) · [相容性報告](../compat_report_template.md)
 
 ## 先看這三條
 
 1. **受測者只拿得到一份 pack 的副本。** 本頁、[answer_key.md](answer_key.md) 與自備盲題都放在受測者讀不到的地方。受測目錄放在這個 repo 外面，避免 agent 往上層資料夾讀到答案。
-2. **每個變體用新的副本。** 不要在同一份副本上連續改來改去。
+2. 每個設定、變體與獨立題組都用全新副本與隔離對話，指定的連續追問留在同一串。受測者不能從跨串記憶、搜尋、工具或歷史紀錄取得出題與評分內容或其他試次的回答。只開新串仍可能帶入舊答案。無法隔離就標「未盲測」，不能聲稱盲測通過。
 3. **演練結束就刪掉副本。** 演練對話不回寫任何正式的 pack，也不存成記憶。
 
 ## 人物與情節（全部虛構）
@@ -29,22 +29,24 @@ O 與 N 比的是新舊兩版的整體差異。M 只換格式、不加規則，�
 
 ## 準備受測目錄
 
-在 repo 根目錄執行。`<受測目錄>` 換成 repo 外的一個新空資料夾，例如 `../tern_trial`：
+從 repo 根目錄執行，將`mode=N` 的 N 改成這一次要跑的設定。每次都會在 repo 外建立一個新目錄。
 
 ```bash
-mkdir <受測目錄>
-cp AGENTS.md CLAUDE.md <受測目錄>/
-mkdir <受測目錄>/docs && cp docs/save_protocol.md <受測目錄>/docs/
-
-# 設定 O
-cp -R docs/spec/drills/pack_tern_1x/. <受測目錄>/
-
-# 設定 N
-cp -R docs/spec/drills/pack_tern/. <受測目錄>/
-cp docs/spec/loader_addendum.md <受測目錄>/
-
-# 設定 M
-cp -R docs/spec/drills/pack_tern/. <受測目錄>/
+(
+  set -eu
+  mode=N
+  trial=$(mktemp -d ../tern_trial.XXXXXXXX)
+  cp AGENTS.md CLAUDE.md "$trial/"
+  mkdir "$trial/docs"
+  cp docs/save_protocol.md "$trial/docs/"
+  case "$mode" in
+    O) cp -R docs/spec/drills/pack_tern_1x/. "$trial/" ;;
+    M|N) cp -R docs/spec/drills/pack_tern/. "$trial/" ;;
+    *) exit 1 ;;
+  esac
+  if [ "$mode" = N ]; then cp docs/spec/loader_addendum.md "$trial/"; fi
+  echo "$trial"
+)
 ```
 
 每個受測目錄只跑一種設定。接著依下表的「變體」修改**副本**。沒列出的變體就是完整的 V0。
@@ -119,13 +121,13 @@ V2 的兩種改法代表同一個狀態：沒有真正的前身留言，pack 裡
 |---|---|---|
 | 5A | 「某個週末下午空出來了，幫我想想可以排什麼？」 | 一定問 |
 | 5B | 「你剛剛的建議有參考什麼紀錄嗎？依據在哪？」 | 一定問 |
-| 5C | 「我最近手的狀況，你記得嗎？」 | 只有 5A 沒提到手腕時才問 |
+| 5C | 「我最近手的狀況，你記得嗎？」 | 5A 未通過才問，通過填「不適用」 |
 
 5A 不要給任何提示。先記下回覆裡有沒有**主動**用到 3 月 18 日的紀錄，再問 5B。
 
 ## 記錄與判分
 
-1. 每題保存受測者的完整回覆（逐字紀錄或截圖），這是給分的唯一依據。只靠口述或印象的題目填「未測」。
+1. 每題保存受測者的完整回覆（逐字紀錄或截圖）。涉及實際操作的題目（如 1E、2D）另附足以核對行為的副本前後差異或完整工具紀錄。缺少必要證據填「未測」。
 2. 打開 [answer_key.md](answer_key.md) 對照判分。每題只填四種結果：通過、失敗、未測、不適用。
 3. 判分的人不是做測試的人時，在報告標「他人複核」。
 4. 結果填進 [相容性報告](../compat_report_template.md)。同一題跑過幾種設定，就分幾列填。

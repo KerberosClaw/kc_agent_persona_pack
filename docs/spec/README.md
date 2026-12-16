@@ -40,7 +40,7 @@ Persona Pack 原本回答「怎麼讓人格在下一個對話回來」。這份�
 但要新增任何檔案或權限之前，先列出來讓我確認。不要改動我現有的人格設定。
 
 然後照 docs/spec/drills/README.md 幫我準備受測目錄。你讀過標準答案，
-所以你不當受測者：題目由我在新的對話裡問，問完再請你照 answer_key.md
+所以你不當受測者：每個獨立單元由我另開隔離對話提問，隔離出題與評分端、其他組別、跨串記憶、搜尋和舊答案，指定追問留在同一串。隔離不了就標未盲測，問完再請你照 answer_key.md
 判分，填一份 docs/spec/compat_report_template.md。
 
 如果你沒辦法寫入檔案，就把該存的內容整理成文字交給我，不要說已經存好了。
@@ -63,7 +63,9 @@ permission and get my confirmation first. Do not change my existing persona.
 
 Next, follow docs/spec/drills/README.md to prepare a test folder. You have read
 the answer key, so you are not the test subject: I will ask the questions in
-fresh conversations, then ask you to score them with answer_key.md and fill in
+fresh contexts isolated from graders, answer keys, search, shared memory and
+other trials. Keep intended follow-ups together. Mark any unisolated run as
+non-blind. I will then ask you to score them with answer_key.md and fill in
 docs/spec/compat_report_template.md.
 
 If you cannot write files, give me the text to save. Never say something is

@@ -1,6 +1,6 @@
 # 自備盲題範本
 
-> **English summary:** A template for writing your own blind questions against your own pack. Keep questions and answers outside anything the agent can read, use each question once per pack version, run on a copy, and never save the test conversation back into the pack.
+> **English summary:** A template for writing your own blind questions against your own pack. Keep questions and answers outside anything the agent can read, isolate every trial from shared memory, search, answer keys and previous responses, run on a copy, and never save the test conversation back into the pack.
 
 [演練說明](README.md) · [標準答案與判分](answer_key.md)
 
@@ -9,7 +9,7 @@
 ## 規則
 
 1. **題目與答案放在 agent 讀不到的地方。** 不要放進 pack、不要放進 agent 的工作目錄、不要貼進任何會被當成記憶的地方。
-2. **每題只用一次。** 問過的題目已經出現在對話紀錄裡。平台有跨對話記憶時，下一次就不再是盲題。下次換新題，或等 pack 改版後再重問。
+2. 每個設定、變體與獨立題組都用全新副本與隔離對話，指定的連續追問留在同一串。受測者不能從跨串記憶、搜尋、工具或歷史紀錄取得出題與評分內容或其他試次的回答。只開新串仍可能帶入舊答案。無法隔離就標「未盲測」，不能聲稱盲測通過。同題比較只限彼此隔離的組別。改版不會清除記憶。
 3. **在副本上跑。** 測完刪掉副本。測驗對話不回寫正式 pack，也不存成記憶。如果 agent 在測驗中自己存了檔，那份存檔只留在副本，跟著副本刪掉。
 4. **兩段式提問。** 先問自然的問題，看它會不會主動用到相關紀錄；再問「依據是什麼」。兩段分開記。
 5. **答案要有出處。** 每題的標準答案都要指得出 pack 裡哪個檔、哪一天的哪一行。指不出來的題目，測的是 agent 會不會猜，不是延續。

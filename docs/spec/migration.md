@@ -1,6 +1,6 @@
 # 遷移與回退演練
 
-> **English summary:** How to try the candidate spec on an existing 1.x pack without risking it. Work only on a copy, add optional pieces without rewriting old content, read the copy back in a new conversation, compare with the original, and roll back by deleting the copy. The original pack and its 1.x format are never overwritten until you explicitly decide to adopt, and even then the old version is archived, not deleted.
+> **English summary:** How to try the candidate spec on an existing 1.x pack without risking it. Keep an untouched backup and a clean candidate in independent private directories. Include ignored files. Changing Git branches in one directory does not isolate data. For every trial use a fresh disposable copy of the backup (O) or candidate (M/N). After explicit approval adopt only the clean candidate and archive the original.
 
 [規格](SPEC.md) · [追加讀取規則](loader_addendum.md) · [演練](drills/README.md)
 
@@ -17,12 +17,9 @@
 
 ### 1. 備份與建副本
 
-```bash
-cp -R my_pack my_pack_backup_YYYYMMDD   # 唯讀備份，之後不碰
-cp -R my_pack my_pack_trial             # 試用副本，所有修改都在這裡
-```
+先暫停寫入，在原目錄外的私人位置建立獨立備份，核對後設為唯讀。再從備份建立乾淨候選。每個目的地都用全新目錄，包含隱藏檔與 Git 忽略的人格資料，排除 Git 中繼資料。檢查連結、設定與存檔路徑，避免指回原件、其他副本或共用儲存區。無法隔離就先停下。
 
-pack 若在 git 裡，也可以開一個新分支當副本。不管哪種做法，都不要在原本的分支或資料夾上改。
+在同一目錄切 Git 分支仍會共用被忽略的檔案。只靠 clone 也會漏掉這些檔案。
 
 ### 2. 在副本上加選用內容
 
@@ -40,20 +37,23 @@ pack 若在 git 裡，也可以開一個新分支當副本。不管哪種做法�
 
 ### 3. 讀回
 
-1. 用試用副本開一個新對話，照設定 N 載入（見 [演練說明](drills/README.md#三種設定)）。
-2. 跑你原本的 `test_probes.md`，確認語氣與邊界跟原件一樣。
-3. 再挑幾題 [自備盲題](drills/byo_blind_template.md) 驗你加的模組。
-4. 另開一個新對話，只照 1.x 的 `AGENTS.md` 載入試用副本，確認舊讀法仍然讀得完、行為沒有變差。
+每次獨立試驗都另製拋棄式副本，受測者只能存取該副本。原件、備份與乾淨候選都不給受測者寫入。依[演練說明](drills/README.md#三種設定)隔離對話與記憶。
+
+| 設定 | 副本來源 | 讀取規則 |
+|---|---|---|
+| O | 1.x 備份 | 原 1.x |
+| M | 乾淨候選 | 原 1.x，移除試跑目錄內的追加規則 |
+| N | 乾淨候選 | 1.x 加上追加規則 |
 
 ### 4. 比較
 
-用同一組題目，分別對原件（設定 O）與試用副本（設定 N）各跑一次，結果填進 [相容性報告](compat_report_template.md)。只在試用副本上通過的題目，就是這次遷移帶來的差異。
+用相同的 `test_probes.md` 和[自備盲題](drills/byo_blind_template.md)比較三組，確認語氣、邊界與新模組表現。確認 M 仍能按舊規則讀取。證據另存到私人位置，結果填進[相容性報告](compat_report_template.md)，再丟棄試跑目錄。確認原件與乾淨候選從試跑前到試跑後沒有變動。若期間已新增正式紀錄，先重新準備候選再驗證。
 
 ### 5. 決定
 
 | 結果 | 做法 |
 |---|---|
-| 試用副本比較好 | 採用：把原件整份封存（例如改名為 `my_pack_v1_archive/`），試用副本改名成正式名稱。封存版保留，不刪 |
+| 試用副本比較好 | 採用：把原件整份封存（例如改名為 `my_pack_v1_archive/`），將乾淨候選改名成正式名稱，絕不採用試跑目錄。封存版保留，不刪 |
 | 沒差別或變差 | 回退：刪掉試用副本。原件沒動過，不需要還原 |
 | 有些模組有用、有些沒有 | 開一個新的試用副本，只加有用的部分，從步驟 2 重來 |
 
@@ -61,6 +61,6 @@ pack 若在 git 裡，也可以開一個新分支當副本。不管哪種做法�
 
 ## 隱私提醒
 
-- 本 repo 的 `.gitignore` 預設擋掉所有非範本檔案，`pack_manifest.json` 與 `dreams/` 也一樣不會被追蹤。
+- 本 repo 的 `.gitignore` 預設忽略根目錄的人格資料，公開文件目錄等有例外，`pack_manifest.json` 與 `dreams/` 也一樣不會被追蹤。
 - 試用副本與備份含有跟原件一樣的私人內容，放的位置與備份方式照原件的標準處理。
 - 演練用的合成 pack（`docs/spec/drills/pack_tern/`）是公開範例，不要把你自己的內容放進 `docs/`。
