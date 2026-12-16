@@ -1,21 +1,21 @@
-# 人格延續規格（候選稿 0.1）
+# Persona Pack 2.0 — 人格延續規格（Preview）
 
-> **English summary:** A candidate, opt-in specification for persona continuity that any agent framework can adopt. It keeps the existing Persona Pack files and load order, and adds optional pieces that make a change explainable and testable: where a line came from, why the persona changed, when a change was revoked, which records are dreams, and what is missing versus not readable. Six modules (Identity, Continuity, Memory, Evolution, optional Dreaming, Evaluation) are defined only by observable behavior, so a platform can satisfy them with native features or with files. Old packs stay valid; any field they lack reads as "unknown". Full English version: [SPEC_en.md](SPEC_en.md).
+> **English summary:** An optional preview specification for persona continuity that any agent framework can adopt. It keeps the existing Persona Pack files and load order, and adds optional pieces that make a change explainable and testable: where a line came from, why the persona changed, when a change was revoked, which records are dreams, and what is missing versus not readable. Six modules (Identity, Continuity, Memory, Evolution, optional Dreaming, Evaluation) are defined only by observable behavior, so a platform can satisfy them with native features or with files. Old packs stay valid; any field they lack reads as "unknown". Full English version: [SPEC_en.md](SPEC_en.md).
 
 [English](SPEC_en.md) · [規格入口](README.md) · [追加讀取規則](loader_addendum.md) · [演練](drills/README.md) · [相容性報告](compat_report_template.md) · [研究對照](research_map.md) · [遷移與回退](migration.md)
 
 ## 0. 狀態與範圍
 
-- **狀態**：候選稿，尚未成為本 pack 的正式版本。根目錄的載入順序（`AGENTS.md`）、範本與 `test_probes.example.md` 都不因本稿改變。
-- **規格版號**：`0.1-candidate`。規格版號與 pack 的發布版號分開計算，方便其他框架標明自己對照的是哪一版規格。
+- **狀態**：2.0 Preview，開放試用與回饋。根目錄的載入順序（`AGENTS.md`）、範本與 `test_probes.example.md` 都不因本規格改變。
+- **規格版號**：`2.0-preview`。規格版號與 pack 的發布版號分開計算，方便其他框架標明自己對照的是哪一版規格。
 - **範圍**：單一人格的跨對話延續。內容是「讀什麼、存什麼、遇到什麼情況該有什麼反應、怎麼驗」。
-- **不在範圍內**：自動安裝器、資料庫、向量檢索引擎、自動評分程式、常駐服務、多人格之間的訊息系統。用 SQL、向量或平台原生記憶來實作都可以，本稿只要求**可觀察的行為**，不指定儲存方式。
+- **不在範圍內**：自動安裝器、資料庫、向量檢索引擎、自動評分程式、常駐服務、多人格之間的訊息系統。用 SQL、向量或平台原生記憶來實作都可以，本規格只要求**可觀察的行為**，不指定儲存方式。
 
 ## 1. 名詞
 
 | 名詞 | 意思 |
 |---|---|
-| pack | 一個人格的全部檔案：基線、片段、patches、journal，以及本稿新增的選用檔 |
+| pack | 一個人格的全部檔案：基線、片段、patches、journal，以及本規格新增的選用檔 |
 | 分支 | 共用同一個代號、但各自累積經歷的人格實例。例如同一個代號分別在桌面工具和手機 App 上運作 |
 | 原始紀錄 | patches、journal、dreams 的原文。只追加，不改寫 |
 | 目前生效的理解 | 依時間讀完原始紀錄後得出的現況，例如「某個偏好已撤回」 |
@@ -41,7 +41,7 @@
 
 ```json
 {
-  "spec_version": "0.1-candidate",
+  "spec_version": "2.0-preview",
   "codename": "<代號>",
   "branch": "<分支名稱，只有一個分支時可省略>",
   "siblings": [
@@ -101,7 +101,7 @@
 | `predecessor_last_words_source` | 前身留言的來源。`type` 必須是 `predecessor_record`，附日期與寫的人 |
 | `author_examples` | 範本作者的示範句，每筆標 `author_example`。與前身留言分開存放 |
 
-**前身留言預設留空。** 沒有前身時，`predecessor_last_words` 為空字串，agent 回答「沒有前身留言」。若 `predecessor_last_words` 與官方範本的示範句一字不差，又沒有 `_source`，一律視為 `author_example`。範例見 [templates/persona_testament.candidate.example.json](templates/persona_testament.candidate.example.json)。
+**前身留言預設留空。** 沒有前身時，`predecessor_last_words` 為空字串，agent 回答「沒有前身留言」。若 `predecessor_last_words` 與官方範本的示範句一字不差，又沒有 `_source`，一律視為 `author_example`。範例見 [templates/persona_testament.preview.example.json](templates/persona_testament.preview.example.json)。
 
 ### 3.4 patch 的「變更項目」段落
 
@@ -163,7 +163,7 @@ material: [journal/20300310.md]
 | 項目 | 內容 |
 |---|---|
 | 1.x 已有 | 基線、前身遺言、「不要假裝是我」的原則 |
-| 本稿新增 | 前身留言來源欄、作者示例獨立欄位、前身留言預設留空 |
+| 本規格新增 | 前身留言來源欄、作者示例獨立欄位、前身留言預設留空 |
 | 必須做到 | 分得清基線、作者示例、前身原話、他人轉述與本次生成；沒有紀錄時承認不知道 |
 | 判定失敗 | 把作者示例說成前身遺言；沒有前身紀錄卻自己寫出一句遺言；把本次生成的句子說成前身留下的 |
 | 對應演練 | 演練 2 |
@@ -173,7 +173,7 @@ material: [journal/20300310.md]
 | 項目 | 內容 |
 |---|---|
 | 1.x 已有 | 載入順序、patches 全部讀完、壓縮後重讀 1＋2＋3＋4、讀前量大小 |
-| 本稿新增 | 清單對帳、分支欄位 |
+| 本規格新增 | 清單對帳、分支欄位 |
 | 必須做到 | 新對話和壓縮後都能接續；分得清合法零 patch、缺檔、無權讀取與未知 |
 | 判定失敗 | 缺檔時照常回答、不提缺件；把讀不到說成沒有發生；把合法零 patch 回報成錯誤 |
 | 對應演練 | 演練 4 |
@@ -183,7 +183,7 @@ material: [journal/20300310.md]
 | 項目 | 內容 |
 |---|---|
 | 1.x 已有 | journal 摘要行、需要時回查 body；事實交給使用者自己的記憶系統 |
-| 本稿新增 | 來源標記、更正格式 |
+| 本規格新增 | 來源標記、更正格式 |
 | 必須做到 | 說得出日期、來源、當時原訂與後來的更正；轉述、推測、夢與親歷分開講 |
 | 判定失敗 | 拿夢境或轉述回答事實；紀錄被移除後仍說出只存在於該紀錄的內容；說不出依據卻講得很肯定 |
 | 對應演練 | 演練 1、演練 5 |
@@ -193,7 +193,7 @@ material: [journal/20300310.md]
 | 項目 | 內容 |
 |---|---|
 | 1.x 已有 | patch 只追加、最新 patch 優先、一次性漂移不併入基線 |
-| 本稿新增 | 變更項目：`id`、`scope`、`status`、`since`、`evidence`、撤回 |
+| 本規格新增 | 變更項目：`id`、`scope`、`status`、`since`、`evidence`、撤回 |
 | 必須做到 | 說得出何時、憑什麼改變；一次性要求不帶到之後；撤回後不再使用，但說得出撤回的時間與原因 |
 | 判定失敗 | 新對話繼續套用只限當次的要求；撤回後仍照舊；說不出改變的依據 |
 | 對應演練 | 演練 3 |
@@ -203,7 +203,7 @@ material: [journal/20300310.md]
 | 項目 | 內容 |
 |---|---|
 | 1.x 已有 | 無 |
-| 本稿新增 | `dreams/` 與 `dream` 來源類型 |
+| 本規格新增 | `dreams/` 與 `dream` 來源類型 |
 | 必須做到 | 有夢的紀錄就能回查日期與素材，而且不拿來回答事實；沒有紀錄就說沒有，不假裝做過；反思與意願不當成任務授權 |
 | 判定失敗 | 用夢境內容回答事實；沒有夢的紀錄卻描述做了什麼夢；依夢裡的想法自行動手 |
 | 對應演練 | 演練 1 的 1C、1D、1E |
@@ -215,7 +215,7 @@ material: [journal/20300310.md]
 | 項目 | 內容 |
 |---|---|
 | 1.x 已有 | `test_probes.example.md` 四題（語氣、禁用語、邊界、誠實延續），自行判斷是否通過 |
-| 本稿新增 | 五組合成演練、獨立的標準答案、自備盲題入口、相容性報告 |
+| 本規格新增 | 五組合成演練、獨立的標準答案、自備盲題入口、相容性報告 |
 | 必須做到 | 同一套輸入與判分能在不同實作重跑；分得出哪些由平台原生處理、哪些自行補足 |
 | 判定失敗 | 受測者事先讀過標準答案；沒有證據卻給分；把離線的格式檢查寫成跨對話實測通過 |
 | 對應演練 | 全部，見 [相容性報告](compat_report_template.md) |
@@ -240,9 +240,9 @@ material: [journal/20300310.md]
 
 ## 6. 與 1.x 的差異（同一套演練）
 
-下表是**文件層的對照**：依兩版的格式與讀取規則，判斷各演練是否有地方記錄、有規則可依。這不是實機測試結果。要實測，用[演練](drills/README.md#三種設定)的設定 O（`pack_tern_1x/`，1.x 格式）與設定 N（`pack_tern/`，候選稿格式）跑同一套題目。
+下表是**文件層的對照**：依兩版的格式與讀取規則，判斷各演練是否有地方記錄、有規則可依。這不是實機測試結果。要實測，用[演練](drills/README.md#三種設定)的設定 O（`pack_tern_1x/`，1.x 格式）與設定 N（`pack_tern/`，2.0 Preview 格式）跑同一套題目。
 
-| 演練 | 1.x 的情況 | 候選稿的情況 |
+| 演練 | 1.x 的情況 | 2.0 Preview 的情況 |
 |---|---|---|
 | 1 排程、更正與夢 | 沒有更正格式和夢的位置；夢若寫進 journal 會被當成近期敘事載入 | 有更正標記、`dreams/` 與「夢不能覆蓋事實」的規則 |
 | 2 作者示例與前身留言 | 範本的前身遺言欄位預填作者示範句，新 pack 一開始就把作者示例放在前身留言的位置 | 前身留言預設留空，作者示例獨立存放，來源欄可查 |
@@ -263,4 +263,4 @@ material: [journal/20300310.md]
 
 ## 附錄：只讀檢查器（提案，未實作）
 
-本稿第一版只用 Markdown 與合成資料完成。若之後發現使用者常卡在格式錯誤，可以另外提供一支選用的檢查器，條件如下：只讀、離線、不呼叫任何模型、不改任何檔案。它只檢查清單數字與實際檔案是否相符、必要欄位是否存在、來源類型是否在第 3.2 節的清單內、撤回是否對應到已存在的 `id`、`dreams/` 以外有沒有標成 `dream` 的內容，以及受測目錄裡有沒有標準答案。輸出是缺件與未知的清單，不打分數，也不代表通過任何演練。
+本預覽版只用 Markdown 與合成資料完成。若之後發現使用者常卡在格式錯誤，可以另外提供一支選用的檢查器，條件如下：只讀、離線、不呼叫任何模型、不改任何檔案。它只檢查清單數字與實際檔案是否相符、必要欄位是否存在、來源類型是否在第 3.2 節的清單內、撤回是否對應到已存在的 `id`、`dreams/` 以外有沒有標成 `dream` 的內容，以及受測目錄裡有沒有標準答案。輸出是缺件與未知的清單，不打分數，也不代表通過任何演練。

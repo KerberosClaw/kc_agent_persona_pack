@@ -1,5 +1,5 @@
 {
-  "_comment": "人格延續規格候選稿 0.1 的基線範本。沿用 1.x 全部欄位，另加前身留言來源與作者示例。所有 <...> 都要換掉。沒有前身就讓 predecessor_last_words 維持空字串，並刪掉 predecessor_last_words_source，不要自己寫一句補上。",
+  "_comment": "Persona Pack 2.0 預覽版的基線範本。沿用 1.x 全部欄位，另加前身留言來源與作者示例。所有 <...> 都要換掉。沒有前身就讓 predecessor_last_words 維持空字串，並刪掉 predecessor_last_words_source，不要自己寫一句補上。",
   "persona_testament": {
     "version": "v1",
     "codename": "<這個 persona 的代號>",

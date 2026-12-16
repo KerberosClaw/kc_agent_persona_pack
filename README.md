@@ -2,6 +2,8 @@
 
 [正體中文](README_zh.md)
 
+**[Persona Pack 2.0 — Persona Continuity Specification (Preview)](docs/spec/SPEC_en.md)** · [Five drills](docs/spec/drills/README.md) · [Migration guide](docs/spec/migration.md)
+
 **Start here:** [Why personas drift, how this pack preserves them, and how it compares with Hermes Agent](docs/PERSONA_DRIFT_AND_HERMES.md) (English summary, Traditional Chinese guide).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -108,14 +110,16 @@ kc_agent_persona_pack/
 ├── journal/                       # narrative timeline (EXAMPLE_ is a template)
 ├── docs/save_protocol.md          # read only at wrap-up: save protocol + patch routing + journal discipline
 ├── docs/HOW_IT_WORKS.md           # design rationale
-├── docs/spec/                     # candidate continuity spec, drills and compatibility report (optional)
+├── docs/spec/                     # 2.0 Preview spec, drills and compatibility report (optional)
 ├── .gitignore                     # privacy default: keeps your real persona files out of git
 └── LICENSE                        # MIT
 ```
 
-## Candidate: a shared continuity spec
+## Persona Pack 2.0 — Persona Continuity Specification (Preview)
 
-[`docs/spec/`](docs/spec/README.md) holds a **candidate** spec that is not yet part of an official release. Everything above stays the same. The spec adds optional pieces so a change can be explained (when it started, on what evidence, whether it was revoked, who actually wrote a line) and so any agent framework can run the same synthetic drills and fill in the same compatibility report. No installer, database or service is involved. Start with the [English spec](docs/spec/SPEC_en.md), or paste the [starter prompt](docs/spec/README.md#starter-prompt-english) into your own agent.
+Can your agent tell a template example from a message left by its predecessor? [2.0 Preview](docs/spec/SPEC_en.md) includes five synthetic drills for comparing how different frameworks handle attribution, corrections, revoked preferences and dreams.
+
+Your existing 1.x pack still works as usual. Give your agent the [starter prompt](docs/spec/README.md#starter-prompt-english) to check what it already supports, then choose the optional fields you need.
 
 ## Security & Privacy
 

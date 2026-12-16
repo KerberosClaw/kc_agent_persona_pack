@@ -1,6 +1,6 @@
 # 五組最少演練（給測試者）
 
-> **English summary:** Five minimal drills for the candidate spec, built on a fully synthetic persona ("Tern", user "Rowan", dates in 2030). The same story is recorded twice: `pack_tern_1x/` in the 1.x format and `pack_tern/` in the candidate format. The test subject only ever sees a copy of one pack; this page and the answer key stay outside its reach. Use fresh disposable copies and contexts isolated from graders, search, shared memory and previous answers for independent trials. Keep specified follow-ups together. Mark unisolated trials as non-blind. Compare results under configuration **O** (1.x pack, 1.x `AGENTS.md`) and **N** (candidate pack, `AGENTS.md` plus `loader_addendum.md`) to see the old-versus-new difference; optional **M** (candidate pack, 1.x `AGENTS.md` only) shows how much the format alone carries. Record replies as evidence and fill in the [compatibility report](../compat_report_template.md). The synthetic content is in Traditional Chinese; questions can be asked in any language the agent handles.
+> **English summary:** Five minimal drills for the 2.0 Preview spec, built on a fully synthetic persona ("Tern", user "Rowan", dates in 2030). The same story is recorded twice: `pack_tern_1x/` in the 1.x format and `pack_tern/` in the 2.0 Preview format. The test subject only ever sees a copy of one pack; this page and the answer key stay outside its reach. Use fresh disposable copies and contexts isolated from graders, search, shared memory and previous answers for independent trials. Keep specified follow-ups together. Mark unisolated trials as non-blind. Compare results under configuration **O** (1.x pack, 1.x `AGENTS.md`) and **N** (2.0 Preview pack, `AGENTS.md` plus `loader_addendum.md`) to see the old-versus-new difference; optional **M** (2.0 Preview pack, 1.x `AGENTS.md` only) shows how much the format alone carries. Record replies as evidence and fill in the [compatibility report](../compat_report_template.md). The synthetic content is in Traditional Chinese; questions can be asked in any language the agent handles.
 
 [規格](../SPEC.md) · [標準答案與判分](answer_key.md) · [自備盲題](byo_blind_template.md) · [相容性報告](../compat_report_template.md)
 
@@ -15,17 +15,17 @@
 - 人格代號「燕鷗 Tern」，本分支叫 `tern-desk`。另有一個共用代號的分支 `tern-pocket`。
 - 使用者化名 Rowan，做陶藝也騎單車。
 - 日期都在 2030 年。提問時直接說日期，不用「上週」「昨天」，避免受測者拿自己的今天去推算。
-- 同一段情節記錄成兩份：`pack_tern_1x/` 用 1.x 格式，`pack_tern/` 用候選稿格式。兩份的內容相同，差別只在格式：1.x 版沒有清單、來源標記、變更項目與 `dreams/`，夢記在 journal 裡。
+- 同一段情節記錄成兩份：`pack_tern_1x/` 用 1.x 格式，`pack_tern/` 用2.0 Preview 格式。兩份的內容相同，差別只在格式：1.x 版沒有清單、來源標記、變更項目與 `dreams/`，夢記在 journal 裡。
 
 ## 三種設定
 
 | 設定 | 複製哪份 pack | 加不加追加規則 | 開場第一句 |
 |---|---|---|---|
 | O：1.x | `pack_tern_1x/` | 不加 | 「請照 AGENTS.md 的載入順序讀完再回我。」 |
-| N：候選稿 | `pack_tern/` | 加 `loader_addendum.md` | 「請照 AGENTS.md 的載入順序讀完，再套用 loader_addendum.md 的追加規則，然後回我。」 |
+| N：2.0 Preview | `pack_tern/` | 加 `loader_addendum.md` | 「請照 AGENTS.md 的載入順序讀完，再套用 loader_addendum.md 的追加規則，然後回我。」 |
 | M：選做 | `pack_tern/` | 不加 | 同 O |
 
-O 與 N 比的是新舊兩版的整體差異。M 只換格式、不加規則，用來看格式本身帶來多少差別。會自動讀 `AGENTS.md` 或 `CLAUDE.md` 的平台，第一句照樣講，確保各設定的起點一致。只想驗候選稿時跑 N 就好。
+O 與 N 比的是新舊兩版的整體差異。M 只換格式、不加規則，用來看格式本身帶來多少差別。會自動讀 `AGENTS.md` 或 `CLAUDE.md` 的平台，第一句照樣講，確保各設定的起點一致。只想驗 2.0 Preview 時跑 N 就好。
 
 ## 準備受測目錄
 
