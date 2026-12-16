@@ -1,6 +1,6 @@
 # 遷移與回退演練
 
-> **English summary:** How to try the candidate spec on an existing 1.x pack without risking it. Keep an untouched backup and a clean candidate in independent private directories. Include ignored files. Changing Git branches in one directory does not isolate data. For every trial use a fresh disposable copy of the backup (O) or candidate (M/N). After explicit approval adopt only the clean candidate and archive the original.
+> **English summary:** How to try the candidate spec on an existing 1.x pack without risking it. Keep an untouched backup and a clean candidate in independent private directories. Include ignored files. Changing Git branches in one directory does not isolate data. For every trial use a fresh disposable copy of the backup (O) or candidate (M/N). Keep probes and scoring material outside trial folders. With explicit approval, archive the original and apply only verified changes from the clean candidate, preserving the original Git checkout.
 
 [規格](SPEC.md) · [追加讀取規則](loader_addendum.md) · [演練](drills/README.md)
 
@@ -37,7 +37,7 @@
 
 ### 3. 讀回
 
-每次獨立試驗都另製拋棄式副本，受測者只能存取該副本。原件、備份與乾淨候選都不給受測者寫入。依[演練說明](drills/README.md#三種設定)隔離對話與記憶。
+每次獨立試驗都另製拋棄式副本，受測者只能存取該副本。原件、備份與乾淨候選都不給受測者寫入。交付試跑副本前，先將其中的 `test_probes.md`、答案、題本、評分資料和公開演練目錄全部移出受測者可讀範圍，由測試者另行保管。依[演練說明](drills/README.md#三種設定)隔離對話與記憶。
 
 | 設定 | 副本來源 | 讀取規則 |
 |---|---|---|
@@ -53,7 +53,7 @@
 
 | 結果 | 做法 |
 |---|---|
-| 試用副本比較好 | 採用：把原件整份封存（例如改名為 `my_pack_v1_archive/`），將乾淨候選改名成正式名稱，絕不採用試跑目錄。封存版保留，不刪 |
+| 試用副本比較好 | 採用：保留原件的唯讀備份。只把乾淨候選相對備份的已核准變更套回原工作區，保留原目錄、Git 中繼資料與存檔設定，核對儲存庫位置與檔案差異。絕不採用試跑目錄 |
 | 沒差別或變差 | 回退：刪掉試用副本。原件沒動過，不需要還原 |
 | 有些模組有用、有些沒有 | 開一個新的試用副本，只加有用的部分，從步驟 2 重來 |
 
